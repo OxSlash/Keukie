@@ -26,9 +26,6 @@ class AuthService {
 
     final data = jsonDecode(response.body);
 
-    print("STATUS: ${response.statusCode}");
-    print("BODY: ${response.body}");
-
     return {'statusCode': response.statusCode, ...data};
   }
 
