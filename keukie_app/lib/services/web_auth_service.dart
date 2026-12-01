@@ -7,11 +7,11 @@ import 'package:app_links/app_links.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/api_config.dart';
 import '../screens/dashboard_screen.dart';
+import 'token_storage.dart';
 
 class WebAuthService {
   WebAuthService._();
@@ -63,8 +63,7 @@ class WebAuthService {
 
   Future<String> _newChallenge() async {
     final verifier = _newVerifier();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('auth_verifier', verifier);
+    await TokenStorage.instance.writeVerifier(verifier);
 
     final digest = sha256.convert(utf8.encode(verifier));
     return base64UrlEncode(digest.bytes).replaceAll('=', '');
@@ -87,14 +86,13 @@ class WebAuthService {
     if (code == null || code.isEmpty || code == _lastCode) return;
     _lastCode = code;
 
-    final prefs = await SharedPreferences.getInstance();
-    final verifier = prefs.getString('auth_verifier');
+    final verifier = await TokenStorage.instance.readVerifier();
 
     if (verifier == null) {
       _toast('Sesi login tidak ditemukan. Mulai login dari aplikasi ini.');
       return;
     }
-    await prefs.remove('auth_verifier');
+    await TokenStorage.instance.clearVerifier();
 
     try {
       final response = await http.post(
@@ -109,7 +107,7 @@ class WebAuthService {
       final data = jsonDecode(response.body);
 
       if (response.statusCode == 200 && data['token'] != null) {
-        await prefs.setString('token', data['token']);
+        await TokenStorage.instance.writeToken(data['token']);
         await _openDashboard();
       } else {
         _toast(data['message'] ?? 'Login gagal');
