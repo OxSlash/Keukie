@@ -76,4 +76,20 @@ class AuthService {
   Future<String?> getToken() async {
     return TokenStorage.instance.readToken();
   }
+
+  Future<Map<String, dynamic>> kirimUlangVerifikasi(String email) async {
+    final response = await http
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/email/resend-publik'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: jsonEncode({'email': email}),
+        )
+        .timeout(const Duration(seconds: 20));
+
+    final data = jsonDecode(response.body);
+    return {'statusCode': response.statusCode, ...data};
+  }
 }

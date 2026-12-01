@@ -20,6 +20,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   final _webAuth = WebAuthService.instance;
   String _infoMessage = '';
+  bool _emailBelumVerifikasi = false;
+  bool _mengirimUlang = false;
 
   Future<void> _loginGoogle() async {
     setState(() {
@@ -44,6 +46,8 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _isLoading = true;
       _errorMessage = '';
+      _infoMessage = '';
+      _emailBelumVerifikasi = false;
     });
 
     try {
@@ -62,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
       } else {
         setState(() {
           _errorMessage = result['message'] ?? 'Login gagal';
+          _emailBelumVerifikasi = result['statusCode'] == 403;
         });
       }
     } catch (e) {
@@ -72,6 +77,43 @@ class _LoginScreenState extends State<LoginScreen> {
       setState(() {
         _isLoading = false;
       });
+    }
+  }
+
+  Future<void> _kirimUlangVerifikasi() async {
+    setState(() {
+      _mengirimUlang = true;
+      _errorMessage = '';
+      _infoMessage = '';
+    });
+
+    try {
+      final result = await _authService.kirimUlangVerifikasi(
+        _emailController.text.trim(),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        if (result['statusCode'] == 200) {
+          _infoMessage = result['message'] ??
+              'Jika email terdaftar dan belum diverifikasi, link verifikasi telah dikirim.';
+          _emailBelumVerifikasi = false;
+        } else {
+          _errorMessage = result['message'] ?? 'Gagal mengirim ulang email';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = 'Tidak dapat terhubung ke server';
+      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _mengirimUlang = false;
+        });
+      }
     }
   }
 
@@ -170,6 +212,26 @@ class _LoginScreenState extends State<LoginScreen> {
                         style: const TextStyle(
                           color: Color(0xFF00ffcc),
                           fontSize: 13,
+                        ),
+                      ),
+                    if (_emailBelumVerifikasi)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: TextButton(
+                          onPressed: _mengirimUlang ? null : _kirimUlangVerifikasi,
+                          child: _mengirimUlang
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Color(0xFF00ffcc),
+                                  ),
+                                )
+                              : const Text(
+                                  'Kirim ulang email verifikasi',
+                                  style: TextStyle(color: Color(0xFF00ffcc)),
+                                ),
                         ),
                       ),
 
