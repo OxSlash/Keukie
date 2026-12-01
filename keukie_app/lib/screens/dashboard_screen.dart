@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import '../services/auth_service.dart';
 import '../services/dashboard_service.dart';
 import '../services/profil_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'login_screen.dart';
 import 'setting_profil_modal.dart';
 import 'transaksi_screen.dart';
@@ -97,8 +97,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> _logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('token');
+    try {
+      await AuthService().logout();
+    } catch (_) {
+    }
 
     if (!mounted) return;
     Navigator.pushReplacement(

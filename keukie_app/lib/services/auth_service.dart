@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 import '../config/api_config.dart';
+import 'token_storage.dart';
 
 class AuthService {
   Future<Map<String, dynamic>> register(
@@ -45,30 +45,35 @@ class AuthService {
     final data = jsonDecode(response.body);
 
     if (response.statusCode == 200) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', data['token']);
+      await TokenStorage.instance.writeToken(data['token']);
     }
 
     return {'statusCode': response.statusCode, ...data};
   }
 
   Future<void> logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('token');
-    await http.post(
-      Uri.parse('${ApiConfig.baseUrl}/logout'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': 'Bearer $token',
-      },
-    );
+    final token = await TokenStorage.instance.readToken();
 
-    await prefs.remove('token');
+    try {
+      if (token != null) {
+        await http
+            .post(
+              Uri.parse('${ApiConfig.baseUrl}/logout'),
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Bearer $token',
+              },
+            )
+            .timeout(const Duration(seconds: 10));
+      }
+    } catch (_) {
+    } finally {
+      await TokenStorage.instance.clearToken();
+    }
   }
 
   Future<String?> getToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('token');
+    return TokenStorage.instance.readToken();
   }
 }
