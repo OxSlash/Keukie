@@ -47,7 +47,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       setState(() {
         _errorMessage = e.toString();
       });
-      print(e);
     } finally {
       setState(() {
         _isLoading = false;
