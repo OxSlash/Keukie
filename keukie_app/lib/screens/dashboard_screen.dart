@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../services/auth_service.dart';
 import '../services/dashboard_service.dart';
 import '../services/profil_service.dart';
+import '../widgets/spanduk_verifikasi.dart';
 import 'login_screen.dart';
 import 'setting_profil_modal.dart';
 import 'transaksi_screen.dart';
@@ -21,6 +22,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   bool _isLoading = true;
   bool _perluBuatPassword = false;
+  bool _emailBelumVerifikasi = false;
+  bool _mengirimUlangVerifikasi = false;
+  String? _emailUser;
   String? _errorMessage;
 
   double _totalSaldo = 0;
@@ -92,8 +96,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
       setState(() {
         _perluBuatPassword = result['password_diatur'] == false;
+        _emailBelumVerifikasi = result['emailBelumVerifikasi'] == true;
+        _emailUser = result['email']?.toString();
       });
     } catch (_) {}
+  }
+
+  Future<void> _kirimUlangVerifikasi() async {
+    final email = _emailUser;
+    if (email == null) return;
+
+    setState(() {
+      _mengirimUlangVerifikasi = true;
+    });
+
+    try {
+      final hasil = await AuthService().kirimUlangVerifikasi(email);
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            hasil['statusCode'] == 200
+                ? 'Email verifikasi telah dikirim ulang'
+                : (hasil['message'] ?? 'Gagal mengirim ulang email'),
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tidak dapat terhubung ke server')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _mengirimUlangVerifikasi = false;
+        });
+      }
+    }
   }
 
   Future<void> _logout() async {
@@ -228,6 +269,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  if (_emailBelumVerifikasi) ...[
+                    SpandukVerifikasi(
+                      email: _emailUser,
+                      sedangMengirim: _mengirimUlangVerifikasi,
+                      onKirimUlang: _kirimUlangVerifikasi,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   _buildSaldoCard(),
                   const SizedBox(height: 16),
                   _buildRingkasanRow(),
@@ -248,6 +297,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
     );
   }
+
 
   Widget _buildSectionTitle(String title) {
     return Text(
