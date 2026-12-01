@@ -34,7 +34,13 @@ class ProfilService {
     }
 
     final data = jsonDecode(response.body);
-    return {'statusCode': response.statusCode, ...data};
+    final user = data is Map<String, dynamic> ? data : <String, dynamic>{};
+
+    return {
+      'statusCode': response.statusCode,
+      ...user,
+      'emailBelumVerifikasi': user['email_verified_at'] == null,
+    };
   }
 
   Future<Map<String, dynamic>> updateProfil({
