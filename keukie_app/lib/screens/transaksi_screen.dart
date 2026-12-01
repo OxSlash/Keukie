@@ -120,7 +120,7 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
       helpText: isDari ? 'Dari tanggal' : 'Sampai tanggal',
       cancelText: 'Batal',
       errorFormatText: 'Format tanggal tidak valid',
-      errorInvalidText: 'Tanggak diluar rentang (maksimal hari ini)',
+      errorInvalidText: 'Tanggal diluar rentang (maksimal hari ini)',
       builder: (context, child) => Theme(
         data: ThemeData.dark().copyWith(
           colorScheme: const ColorScheme.dark(
