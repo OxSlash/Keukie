@@ -20,6 +20,8 @@ Route::post('/auth/exchange', [WebAuthController::class, 'exchange'])->middlewar
 
 Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware('signed','throttle:6,1')->name('verification.verify');
 
+Route::post('/email/resend-publik', [AuthController::class, 'resendVerificationPublik'])->middleware('throttle:resend-publik');
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 

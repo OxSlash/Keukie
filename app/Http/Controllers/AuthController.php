@@ -108,4 +108,21 @@ class AuthController extends Controller
             'message' => 'Link verifikasi telah dikirim ulang',
         ], 200);
     }
+
+    public function resendVerificationPublik(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|string|email',
+        ]);
+
+        $pesan = 'Jika email terdaftar dan belum diverifikasi, link verifikasi telah dikirim.';
+
+        $user = User::where('email', $request->email)->first();
+
+        if ($user && !$user->hasVerifiedEmail()) {
+            $user->sendEmailVerificationNotification();
+        }
+
+        return response()->json(['message' => $pesan], 200);
+    }
 }
