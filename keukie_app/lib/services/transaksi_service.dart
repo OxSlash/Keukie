@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'session_service.dart';
 import 'token_storage.dart';
 
 class TransaksiService {
+  static const _timeout = Duration(seconds: 15);
+
   Future<String?> _getToken() async {
     return TokenStorage.instance.readToken();
   }
@@ -15,6 +18,12 @@ class TransaksiService {
       'Accept': 'application/json',
       'Authorization': 'Bearer $token',
     };
+  }
+
+  Future<Map<String, dynamic>?> _cekSesi(int statusCode) async {
+    if (statusCode != 401) return null;
+    await SessionService.instance.expire();
+    return {'statusCode': 401, 'message': 'Sesi berakhir'};
   }
 
   Future<Map<String, dynamic>> getTransaksi({
@@ -35,7 +44,12 @@ class TransaksiService {
       '${ApiConfig.baseUrl}/transaksi',
     ).replace(queryParameters: queryParams.isEmpty ? null : queryParams);
 
-    final response = await http.get(uri, headers: await _headers());
+    final response = await http
+        .get(uri, headers: await _headers())
+        .timeout(_timeout);
+
+    final sesiBerakhir = await _cekSesi(response.statusCode);
+    if (sesiBerakhir != null) return sesiBerakhir;
 
     if (response.statusCode == 200) {
       final List data = jsonDecode(response.body);
@@ -55,17 +69,22 @@ class TransaksiService {
     required String tanggal,
     String? catatan,
   }) async {
-    final response = await http.post(
-      Uri.parse('${ApiConfig.baseUrl}/transaksi'),
-      headers: await _headers(),
-      body: jsonEncode({
-        'jenis': jenis,
-        'nominal': nominal,
-        'metode': metode,
-        'tanggal': tanggal,
-        'catatan': catatan,
-      }),
-    );
+    final response = await http
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/transaksi'),
+          headers: await _headers(),
+          body: jsonEncode({
+            'jenis': jenis,
+            'nominal': nominal,
+            'metode': metode,
+            'tanggal': tanggal,
+            'catatan': catatan,
+          }),
+        )
+        .timeout(_timeout);
+
+    final sesiBerakhir = await _cekSesi(response.statusCode);
+    if (sesiBerakhir != null) return sesiBerakhir;
 
     final data = jsonDecode(response.body);
     return {'statusCode': response.statusCode, ...data};
@@ -86,21 +105,31 @@ class TransaksiService {
     if (tanggal != null) body['tanggal'] = tanggal;
     if (catatan != null) body['catatan'] = catatan;
 
-    final response = await http.put(
-      Uri.parse('${ApiConfig.baseUrl}/transaksi/$id'),
-      headers: await _headers(),
-      body: jsonEncode(body),
-    );
+    final response = await http
+        .put(
+          Uri.parse('${ApiConfig.baseUrl}/transaksi/$id'),
+          headers: await _headers(),
+          body: jsonEncode(body),
+        )
+        .timeout(_timeout);
+
+    final sesiBerakhir = await _cekSesi(response.statusCode);
+    if (sesiBerakhir != null) return sesiBerakhir;
 
     final data = jsonDecode(response.body);
     return {'statusCode': response.statusCode, ...data};
   }
 
   Future<Map<String, dynamic>> destroy(int id) async {
-    final response = await http.delete(
-      Uri.parse('${ApiConfig.baseUrl}/transaksi/$id'),
-      headers: await _headers(),
-    );
+    final response = await http
+        .delete(
+          Uri.parse('${ApiConfig.baseUrl}/transaksi/$id'),
+          headers: await _headers(),
+        )
+        .timeout(_timeout);
+
+    final sesiBerakhir = await _cekSesi(response.statusCode);
+    if (sesiBerakhir != null) return sesiBerakhir;
 
     final data = jsonDecode(response.body);
     return {'statusCode': response.statusCode, ...data};
