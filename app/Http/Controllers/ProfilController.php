@@ -52,7 +52,7 @@ class ProfilController extends Controller
         if ($user->password_diatur && !Hash::check($request->current_password, $user->password)) {
             return response()->json([
                 'message' => 'Password lama salah',
-            ], 401);
+            ], 422);
         }
 
         $user->update([
