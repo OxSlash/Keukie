@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config/api_config.dart';
 import '../screens/dashboard_screen.dart';
+import 'session_service.dart';
 import 'token_storage.dart';
 
 class WebAuthService {
@@ -108,6 +109,7 @@ class WebAuthService {
 
       if (response.statusCode == 200 && data['token'] != null) {
         await TokenStorage.instance.writeToken(data['token']);
+        SessionService.instance.reset();
         await _openDashboard();
       } else {
         _toast(data['message'] ?? 'Login gagal');
