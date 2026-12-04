@@ -3,6 +3,7 @@ import '../services/auth_service.dart';
 import 'register_screen.dart';
 import 'dashboard_screen.dart';
 import '../services/web_auth_service.dart';
+import '../services/session_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -57,6 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (result['statusCode'] == 200) {
+        SessionService.instance.reset();
         if (mounted) {
           Navigator.pushReplacement(
             context,
