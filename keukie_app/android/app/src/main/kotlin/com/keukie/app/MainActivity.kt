@@ -1,4 +1,4 @@
-package com.example.keukie_app
+package com.keukie.app
 
 import io.flutter.embedding.android.FlutterActivity
 
