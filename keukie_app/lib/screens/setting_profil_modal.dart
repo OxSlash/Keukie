@@ -77,26 +77,34 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
       _profilSuccess = null;
     });
 
-    final result = await _profilService.updateProfil(
-      name: _nameController.text.trim(),
-      email: _emailController.text.trim(),
-    );
+    try {
+      final result = await _profilService.updateProfil(
+        name: _nameController.text.trim(),
+        email: _emailController.text.trim(),
+      );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      _profilLoading = false;
-      if (result['statusCode'] == 200) {
-        _profilSuccess = result['message'];
-        final user = result['user'];
-        if (user is Map) {
-          _currentName = user['name']?.toString();
-          _currentEmail = user['email']?.toString();
+      setState(() {
+        if (result['statusCode'] == 200) {
+          _profilSuccess = result['message'];
+          final user = result['user'];
+          if (user is Map) {
+            _currentName = user['name']?.toString();
+            _currentEmail = user['email']?.toString();
+          }
+        } else {
+          _profilError = result['message'] ?? 'Gagal memperbarui profil';
         }
-      } else {
-        _profilError = result['message'] ?? 'Gagal memperbarui profil';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _profilError = 'Tidak dapat terhubung ke server');
+    } finally {
+      if (mounted) {
+        setState(() => _profilLoading = false);
       }
-    });
+    }
   }
 
   Future<void> _submitPassword() async {
@@ -108,26 +116,34 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
       _passwordSuccess = null;
     });
 
-    final result = await _profilService.updatePassword(
-      currentPassword: _currentPasswordController.text,
-      password: _newPasswordController.text,
-      passwordConfirmation: _confirmPasswordController.text,
-    );
+    try {
+      final result = await _profilService.updatePassword(
+        currentPassword: _currentPasswordController.text,
+        password: _newPasswordController.text,
+        passwordConfirmation: _confirmPasswordController.text,
+      );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      _passwordLoading = false;
-      if (result['statusCode'] == 200) {
-        _passwordSuccess = result['message'];
-        _passwordDiatur = true;
-        _currentPasswordController.clear();
-        _newPasswordController.clear();
-        _confirmPasswordController.clear();
-      } else {
-        _passwordError = result['message'] ?? 'Gagal mengubah password';
+      setState(() {
+        if (result['statusCode'] == 200) {
+          _passwordSuccess = result['message'];
+          _passwordDiatur = true;
+          _currentPasswordController.clear();
+          _newPasswordController.clear();
+          _confirmPasswordController.clear();
+        } else {
+          _passwordError = result['message'] ?? 'Gagal mengubah password';
+        }
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _passwordError = 'Tidak dapat terhubung ke server');
+    } finally {
+      if (mounted) {
+        setState(() => _passwordLoading = false);
       }
-    });
+    }
   }
 
   @override
