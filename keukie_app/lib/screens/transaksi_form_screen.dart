@@ -93,6 +93,7 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_tanggal.isAfter(DateUtils.dateOnly(DateTime.now()))) {
       setState(() => _error = 'Tanggal tidak boleh lewat hari ini');
+      return;
     }
 
     setState(() {
@@ -105,31 +106,38 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
     )!.toDouble();
     final tanggalStr = _apiDateFormat.format(_tanggal);
 
-    final result = _isEdit
-        ? await _service.update(
-            widget.transaksi!['id'],
-            jenis: _jenis,
-            nominal: nominal,
-            metode: _metode,
-            tanggal: tanggalStr,
-            catatan: _catatanController.text.trim(),
-          )
-        : await _service.store(
-            jenis: _jenis,
-            nominal: nominal,
-            metode: _metode,
-            tanggal: tanggalStr,
-            catatan: _catatanController.text.trim(),
-          );
+    try {
+      final result = _isEdit
+          ? await _service.update(
+              widget.transaksi!['id'],
+              jenis: _jenis,
+              nominal: nominal,
+              metode: _metode,
+              tanggal: tanggalStr,
+              catatan: _catatanController.text.trim(),
+            )
+          : await _service.store(
+              jenis: _jenis,
+              nominal: nominal,
+              metode: _metode,
+              tanggal: tanggalStr,
+              catatan: _catatanController.text.trim(),
+            );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() => _loading = false);
-
-    if (result['statusCode'] == 200 || result['statusCode'] == 201) {
-      Navigator.of(context).pop(true);
-    } else {
-      setState(() => _error = result['message'] ?? 'Gagal menyimpan transaksi');
+      if (result['statusCode'] == 200 || result['statusCode'] == 201) {
+        Navigator.of(context).pop(true);
+      } else {
+        setState(() => _error = result['message'] ?? 'Gagal menyimpan transaksi');
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _error = 'Tidak dapat terhubung ke server');
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
     }
   }
 
