@@ -199,8 +199,9 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
                   validator: (v) {
                     if (v == null || v.isEmpty) return 'Nominal wajib diisi';
                     final parsed = RupiahInputFormatter.parse(v);
-                    if (parsed == null || parsed <= 0)
+                    if (parsed == null || parsed <= 0) {
                       return 'Nominal tidak valid';
+                    }
                     return null;
                   },
                 ),
@@ -290,8 +291,8 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
     return OutlinedButton(
       onPressed: () => setState(() => _jenis = value),
       style: OutlinedButton.styleFrom(
-        backgroundColor: selected ? color.withOpacity(0.15) : surfaceLight,
-        side: BorderSide(color: selected ? color : accentDark.withOpacity(0.2)),
+        backgroundColor: selected ? color.withValues(alpha: 0.15) : surfaceLight,
+        side: BorderSide(color: selected ? color : accentDark.withValues(alpha: 0.2)),
         padding: const EdgeInsets.symmetric(vertical: 12),
       ),
       child: Text(
@@ -307,10 +308,10 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
       onPressed: () => setState(() => _metode = value),
       style: OutlinedButton.styleFrom(
         backgroundColor: selected
-            ? accentColor.withOpacity(0.15)
+            ? accentColor.withValues(alpha: 0.15)
             : surfaceLight,
         side: BorderSide(
-          color: selected ? accentColor : accentDark.withOpacity(0.2),
+          color: selected ? accentColor : accentDark.withValues(alpha: 0.2),
         ),
         padding: const EdgeInsets.symmetric(vertical: 12),
       ),
@@ -330,11 +331,11 @@ class _TransaksiFormScreenState extends State<TransaksiFormScreen> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: accentDark.withOpacity(0.3)),
+        borderSide: BorderSide(color: accentDark.withValues(alpha: 0.3)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: accentDark.withOpacity(0.3)),
+        borderSide: BorderSide(color: accentDark.withValues(alpha: 0.3)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),

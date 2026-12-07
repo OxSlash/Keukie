@@ -160,9 +160,9 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
             width: 600,
             height: 460,
             decoration: BoxDecoration(
-              color: surfaceColor.withOpacity(0.6),
+              color: surfaceColor.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: accentDark.withOpacity(0.35)),
+              border: Border.all(color: accentDark.withValues(alpha: 0.35)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -181,7 +181,7 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
     return Container(
       width: 190,
       decoration: BoxDecoration(
-        color: surfaceLight.withOpacity(0.5),
+        color: surfaceLight.withValues(alpha: 0.5),
         borderRadius: const BorderRadius.horizontal(left: Radius.circular(14)),
       ),
       padding: const EdgeInsets.symmetric(vertical: 20),
@@ -238,10 +238,10 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? accentColor.withOpacity(0.1) : Colors.transparent,
+          color: isSelected ? accentColor.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
           border: isSelected
-              ? Border.all(color: accentColor.withOpacity(0.4))
+              ? Border.all(color: accentColor.withValues(alpha: 0.4))
               : null,
         ),
 
@@ -361,15 +361,15 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: bgColor.withOpacity(0.45),
+        color: bgColor.withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: accentDark.withOpacity(0.25)),
+        border: Border.all(color: accentDark.withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: accentColor.withOpacity(0.15),
+            backgroundColor: accentColor.withValues(alpha: 0.15),
             child: Text(
               initial,
               style: const TextStyle(
@@ -465,8 +465,9 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
                 if (!_passwordLoading) _submitPassword();
               },
               validator: (v) {
-                if (v != _newPasswordController.text)
+                if (v != _newPasswordController.text) {
                   return 'Konfirmasi tidak cocok';
+                }
                 return null;
               },
             ),
@@ -500,9 +501,9 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.orangeAccent.withOpacity(0.1),
+        color: Colors.orangeAccent.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.orangeAccent.withOpacity(0.5)),
+        border: Border.all(color: Colors.orangeAccent.withValues(alpha: 0.5)),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,19 +544,19 @@ class _SettingProfilModalState extends State<SettingProfilModal> {
         labelText: label,
         labelStyle: const TextStyle(color: textSecondary, fontSize: 12),
         filled: true,
-        fillColor: bgColor.withOpacity(0.45),
+        fillColor: bgColor.withValues(alpha: 0.45),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
           vertical: 10,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: accentDark.withOpacity(0.3)),
+          borderSide: BorderSide(color: accentDark.withValues(alpha: 0.3)),
         ),
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: accentDark.withOpacity(0.3)),
+          borderSide: BorderSide(color: accentDark.withValues(alpha: 0.3)),
         ),
 
         focusedBorder: OutlineInputBorder(

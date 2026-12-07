@@ -202,7 +202,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             offset: const Offset(0, 8),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadiusGeometry.circular(12),
-              side: BorderSide(color: secondaryColor.withOpacity(0.3)),
+              side: BorderSide(color: secondaryColor.withValues(alpha: 0.3)),
             ),
             onSelected: (value) {
               if (value == 'setting_profil') {
@@ -317,10 +317,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: accentColor.withOpacity(0.3)),
+        border: Border.all(color: accentColor.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: accentColor.withOpacity(0.15),
+            color: accentColor.withValues(alpha: 0.15),
             blurRadius: 12,
             spreadRadius: 1,
           ),

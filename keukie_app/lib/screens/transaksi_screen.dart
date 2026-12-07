@@ -411,8 +411,8 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
             borderRadius: BorderRadius.circular(10),
             side: BorderSide(
               color: active
-                  ? accentColor.withOpacity(0.6)
-                  : accentDark.withOpacity(0.25),
+                  ? accentColor.withValues(alpha: 0.6)
+                  : accentDark.withValues(alpha: 0.25),
             ),
           ),
           child: InkWell(
@@ -471,8 +471,8 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(
           color: active
-              ? accentColor.withOpacity(0.6)
-              : accentDark.withOpacity(0.25),
+              ? accentColor.withValues(alpha: 0.6)
+              : accentDark.withValues(alpha: 0.25),
         ),
       ),
       child: InkWell(
@@ -564,13 +564,13 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
             decoration: BoxDecoration(
               color: surfaceColor,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: accentDark.withOpacity(0.2)),
+              border: Border.all(color: accentDark.withValues(alpha: 0.2)),
             ),
             child: ListTile(
               leading: CircleAvatar(
                 backgroundColor: isPemasukan
-                    ? accentColor.withOpacity(0.15)
-                    : Colors.redAccent.withOpacity(0.15),
+                    ? accentColor.withValues(alpha: 0.15)
+                    : Colors.redAccent.withValues(alpha: 0.15),
                 child: Icon(
                   isTunai ? Icons.payments_outlined : Icons.smartphone,
                   color: isPemasukan ? accentColor : Colors.redAccent,
