@@ -492,7 +492,7 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
               ),
               const SizedBox(width: 6),
               Text(
-                active ? _dateFormat.format(value!) : label,
+                active ? _dateFormat.format(value) : label,
                 style: TextStyle(
                   color: active ? textPrimary : textSecondary,
                   fontSize: 12,
@@ -512,26 +512,6 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _filterChip(String label, bool selected, VoidCallback onTap) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: ChoiceChip(
-        label: Text(
-          label,
-          style: TextStyle(
-            color: selected ? Colors.black : textSecondary,
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-        selected: selected,
-        selectedColor: accentColor,
-        backgroundColor: surfaceLight,
-        onSelected: (_) => onTap(),
       ),
     );
   }
