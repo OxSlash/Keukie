@@ -33,6 +33,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _passwordConfirmController.text,
       );
 
+      if (!mounted) return;
+
       if (result['message'] != null &&
           result['message'].toString().contains('verifikasi')) {
         setState(() {
@@ -44,13 +46,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
         });
       }
     } catch (_) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'Tidak dapat terhubung ke server';
       });
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
