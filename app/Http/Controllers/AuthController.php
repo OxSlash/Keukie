@@ -173,7 +173,7 @@ class AuthController extends Controller
         try {
             $user->sendEmailVerificationNotification();
         } catch (\Throwable $e) {
-            Log::warning('Gagal mengirim email verifikasi', [
+            Log::error('Gagal mengirim email verifikasi', [
                 'user_id' => $user->id,
                 'error' => $e->getMessage(),
             ]);
