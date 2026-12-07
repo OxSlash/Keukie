@@ -265,7 +265,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             )
           : RefreshIndicator(
-              onRefresh: _loadDashboard,
+              onRefresh: () => _loadDashboard(silent: true),
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
@@ -541,7 +541,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final tanggalText = tanggal != null
         ? _dateFormat.format(tanggal)
         : item['tanggal'].toString();
-    return '$metode -$tanggalText';
+    return '$metode - $tanggalText';
   }
 
   Widget _buildRiwayatList() {
