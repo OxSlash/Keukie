@@ -78,7 +78,7 @@ class TransaksiController extends Controller
 
         if (!$transaksi) {
             return response()->json([
-                'message' => 'Transakasi tidak ditemukan',
+                'message' => 'Transaksi tidak ditemukan',
             ], 404);
         }
 
