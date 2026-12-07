@@ -17,6 +17,13 @@ class Transaksi extends Model
         'catatan'
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'nominal' => 'float',
+        ];
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
