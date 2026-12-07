@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules\Password;
 
 class ProfilController extends Controller
@@ -30,7 +31,15 @@ class ProfilController extends Controller
             $user->tokens()
                 ->where('id', '!=', $user->currentAccessToken()->id)
                 ->delete();
-            $user->sendEmailVerificationNotification();
+
+            try {
+                $user->sendEmailVerificationNotification();
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengirim email verifikasi', [
+                    'user_id' => $user->id,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
         return response()->json([
