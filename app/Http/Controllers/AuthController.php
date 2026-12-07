@@ -144,7 +144,11 @@ class AuthController extends Controller
             ], 200);
         }
 
-        $this->kirimVerifikasi($request->user());
+        if (!$this->kirimVerifikasi($request->user())) {
+            return response()->json([
+                'message' => 'Email verifikasi gagal dikirim, silakan coba lagi nanti',
+            ], 503);
+        }
 
         return response()->json([
             'message' => 'Link verifikasi telah dikirim ulang',
@@ -168,15 +172,19 @@ class AuthController extends Controller
         return response()->json(['message' => $pesan], 200);
     }
 
-    private function kirimVerifikasi(User $user): void
+    private function kirimVerifikasi(User $user): bool
     {
         try {
             $user->sendEmailVerificationNotification();
+
+            return true;
         } catch (\Throwable $e) {
             Log::error('Gagal mengirim email verifikasi', [
                 'user_id' => $user->id,
                 'error' => $e->getMessage(),
             ]);
+
+            return false;
         }
     }
 }
