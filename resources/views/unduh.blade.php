@@ -86,7 +86,7 @@ ol li{margin-bottom:6px}
     </div>
   </div>
 
-  <p class="kaki">Keukie 1.0.0</p>
+  <p class="kaki">Keukie 1.0.0 &middot; <a href="/privasi" style="color:#00b388;text-decoration:none">Kebijakan Privasi</a></p>
 
 </div>
 </body>
