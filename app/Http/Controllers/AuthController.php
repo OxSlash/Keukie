@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
@@ -25,7 +26,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $user->sendEmailVerificationNotification();
+        $this->kirimVerifikasi($user);
 
         return response()->json([
             'message' => 'Register berhasil, silahkan verifikasi email anda',
@@ -72,26 +73,67 @@ class AuthController extends Controller
 
     public function verifyEmail(Request $request, int $id, string $hash)
     {
-        $user = User::findOrFail($id);
+        $user = User::find($id);
+
+        if (!$user) {
+            return $this->balasanVerifikasi(
+                $request,
+                false,
+                'Email tidak ditemukan',
+                'Akun dengan alamat ini tidak ada. Pastikan Anda membuka link dari email yang benar.',
+                404,
+            );
+        }
 
         if (!hash_equals((string) $hash, sha1($user->getEmailForVerification()))) {
-            return response()->json([
-                'message' => 'Link verifikasi tidak valid',
-            ], 400);
+            return $this->balasanVerifikasi(
+                $request,
+                false,
+                'Link tidak valid',
+                'Link verifikasi ini tidak cocok dengan akun Anda. Minta link baru dari aplikasi.',
+                400,
+            );
         }
 
         if ($user->hasVerifiedEmail()) {
-            return response()->json([
-                'message' => 'Email sudah diverifikasi',
-            ], 200);
+            return $this->balasanVerifikasi(
+                $request,
+                true,
+                'Email sudah diverifikasi',
+                'Akun Anda sudah aktif sebelumnya. Silakan kembali ke aplikasi dan masuk.',
+                200,
+            );
         }
 
         $user->markEmailAsVerified();
         event(new Verified($user));
 
-        return response()->json([
-            'message' => 'Email berhasil diverifikasi',
-        ], 200);
+        return $this->balasanVerifikasi(
+            $request,
+            true,
+            'Email berhasil diverifikasi',
+            'Akun Anda sudah aktif. Silakan kembali ke aplikasi Keukie dan masuk.',
+            200,
+        );
+    }
+
+    private function balasanVerifikasi(
+        Request $request,
+        bool $berhasil,
+        string $judul,
+        string $pesan,
+        int $status,
+    ) {
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $judul], $status);
+        }
+
+        return response()->view('verifikasi', [
+            'berhasil' => $berhasil,
+            'judul' => $judul,
+            'pesan' => $pesan,
+            'petunjuk' => 'Halaman ini boleh ditutup.',
+        ], $status);
     }
 
     public function resendVerification(Request $request)
@@ -102,7 +144,7 @@ class AuthController extends Controller
             ], 200);
         }
 
-        $request->user()->sendEmailVerificationNotification();
+        $this->kirimVerifikasi($request->user());
 
         return response()->json([
             'message' => 'Link verifikasi telah dikirim ulang',
@@ -120,9 +162,21 @@ class AuthController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if ($user && !$user->hasVerifiedEmail()) {
-            $user->sendEmailVerificationNotification();
+            $this->kirimVerifikasi($user);
         }
 
         return response()->json(['message' => $pesan], 200);
+    }
+
+    private function kirimVerifikasi(User $user): void
+    {
+        try {
+            $user->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim email verifikasi', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }
