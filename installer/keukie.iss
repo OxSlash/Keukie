@@ -9,7 +9,7 @@ AppName={#NamaAplikasi}
 AppVersion={#VersiAplikasi}
 AppVerName={#NamaAplikasi} {#VersiAplikasi}
 AppPublisher={#Penerbit}
-DefaultDirName={autopf}\{#NamaAplikasi}
+DefaultDirName={localappdata}\{#NamaAplikasi}
 DefaultGroupName={#NamaAplikasi}
 DisableProgramGroupPage=yes
 OutputDir=..\public\unduhan
@@ -22,7 +22,6 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
 
 [Languages]
 Name: "indonesia"; MessagesFile: "compiler:Default.isl"
