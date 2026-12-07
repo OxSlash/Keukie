@@ -186,14 +186,23 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
     );
 
     if (confirm == true) {
-      final result = await _service.destroy(id);
-      if (result['statusCode'] == 200) {
-        _loadTransaksi();
-      } else if (mounted) {
+      try {
+        final result = await _service.destroy(id);
+        if (!mounted) return;
+
+        if (result['statusCode'] == 200) {
+          _loadTransaksi();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(result['message'] ?? 'Gagal menghapus transaksi'),
+            ),
+          );
+        }
+      } catch (_) {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(result['message'] ?? 'Gagal menghapus transaksi'),
-          ),
+          const SnackBar(content: Text('Tidak dapat terhubung ke server')),
         );
       }
     }
@@ -553,7 +562,7 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
     }
 
     return RefreshIndicator(
-      onRefresh: _loadTransaksi,
+      onRefresh: () => _loadTransaksi(silent: true),
       color: accentColor,
       backgroundColor: surfaceColor,
       child: ListView.builder(
