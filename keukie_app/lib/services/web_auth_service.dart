@@ -96,14 +96,16 @@ class WebAuthService {
     await TokenStorage.instance.clearVerifier();
 
     try {
-      final response = await http.post(
-        Uri.parse('${ApiConfig.baseUrl}/auth/exchange'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: jsonEncode({'code': code, 'verifier': verifier}),
-      );
+      final response = await http
+          .post(
+            Uri.parse('${ApiConfig.baseUrl}/auth/exchange'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: jsonEncode({'code': code, 'verifier': verifier}),
+          )
+          .timeout(const Duration(seconds: 20));
 
       final data = jsonDecode(response.body);
 

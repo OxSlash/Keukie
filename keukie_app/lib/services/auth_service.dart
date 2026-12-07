@@ -4,25 +4,29 @@ import '../config/api_config.dart';
 import 'token_storage.dart';
 
 class AuthService {
+  static const _timeout = Duration(seconds: 20);
+
   Future<Map<String, dynamic>> register(
     String name,
     String email,
     String password,
     String passwordConfirmation,
   ) async {
-    final response = await http.post(
-      Uri.parse('${ApiConfig.baseUrl}/register'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: jsonEncode({
-        'name': name,
-        'email': email,
-        'password': password,
-        'password_confirmation': passwordConfirmation,
-      }),
-    );
+    final response = await http
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/register'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: jsonEncode({
+            'name': name,
+            'email': email,
+            'password': password,
+            'password_confirmation': passwordConfirmation,
+          }),
+        )
+        .timeout(_timeout);
 
     final data = jsonDecode(response.body);
 
@@ -30,14 +34,16 @@ class AuthService {
   }
 
   Future<Map<String, dynamic>> login(String email, String password) async {
-    final response = await http.post(
-      Uri.parse('${ApiConfig.baseUrl}/login'),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: jsonEncode({'email': email, 'password': password}),
-    );
+    final response = await http
+        .post(
+          Uri.parse('${ApiConfig.baseUrl}/login'),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: jsonEncode({'email': email, 'password': password}),
+        )
+        .timeout(_timeout);
 
     final data = jsonDecode(response.body);
 
@@ -84,7 +90,7 @@ class AuthService {
           },
           body: jsonEncode({'email': email}),
         )
-        .timeout(const Duration(seconds: 20));
+        .timeout(_timeout);
 
     final data = jsonDecode(response.body);
     return {'statusCode': response.statusCode, ...data};
