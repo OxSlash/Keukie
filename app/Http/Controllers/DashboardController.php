@@ -8,13 +8,13 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $totalPemasukan = $request->user()->transaksi()->where('jenis', 'pemasukan')->sum('nominal');
+        $totalPemasukan = (float) $request->user()->transaksi()->where('jenis', 'pemasukan')->sum('nominal');
 
-        $totalPengeluaran = $request->user()->transaksi()->where('jenis', 'pengeluaran')->sum('nominal');
+        $totalPengeluaran = (float) $request->user()->transaksi()->where('jenis', 'pengeluaran')->sum('nominal');
 
-        $saldoTunai = $request->user()->transaksi()->where('metode', 'tunai')->where('jenis', 'pemasukan')->sum('nominal') - $request->user()->transaksi()->where('metode', 'tunai')->where('jenis', 'pengeluaran')->sum('nominal');
+        $saldoTunai = (float) $request->user()->transaksi()->where('metode', 'tunai')->where('jenis', 'pemasukan')->sum('nominal') - (float) $request->user()->transaksi()->where('metode', 'tunai')->where('jenis', 'pengeluaran')->sum('nominal');
 
-        $saldoDigital = $request->user()->transaksi()->where('metode', 'digital')->where('jenis', 'pemasukan')->sum('nominal') - $request->user()->transaksi()->where('metode', 'digital')->where('jenis', 'pengeluaran')->sum('nominal');
+        $saldoDigital = (float) $request->user()->transaksi()->where('metode', 'digital')->where('jenis', 'pemasukan')->sum('nominal') - (float) $request->user()->transaksi()->where('metode', 'digital')->where('jenis', 'pengeluaran')->sum('nominal');
 
         $totalSaldo = $totalPemasukan - $totalPengeluaran;
 
