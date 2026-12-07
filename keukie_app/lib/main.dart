@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'config/api_config.dart';
 import 'screens/splash_screen.dart';
 import 'services/web_auth_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ApiConfig.serverUrl;
   await WebAuthService.registerWindowsProtocol();
   WebAuthService.instance.init();
   runApp(const MyApp());
