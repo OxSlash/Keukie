@@ -43,9 +43,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           _errorMessage = result['message'] ?? 'Register gagal';
         });
       }
-    } catch (e) {
+    } catch (_) {
       setState(() {
-        _errorMessage = e.toString();
+        _errorMessage = 'Tidak dapat terhubung ke server';
       });
     } finally {
       setState(() {
