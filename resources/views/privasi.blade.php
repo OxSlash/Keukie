@@ -78,7 +78,7 @@ h1{font-size:26px;margin:0 0 6px;color:#00ffcc}
 
   <div class="kartu">
     <h2>Hubungi</h2>
-    <p>Pertanyaan soal privasi atau permintaan penghapusan data bisa dikirim ke <a href="mailto:ryangirsang2025@gmail.com">ryangirsang2025@gmail.com</a>.</p>
+    <p>Pertanyaan soal privasi atau permintaan penghapusan data bisa dikirim ke <a href="mailto:privasi@keukie.my.id">privasi@keukie.my.id</a>.</p>
   </div>
 
   <p class="kaki">Keukie 1.0.0 &middot; <a href="/">Kembali ke halaman unduh</a></p>
