@@ -1,6 +1,6 @@
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'baca_respons.dart';
 import 'session_service.dart';
 import 'token_storage.dart';
 
@@ -22,7 +22,7 @@ class DashboardService {
       return {'statusCode': 401, 'message': 'Sesi berakhir'};
     }
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Gagal memuat dashboard');
     return {'statusCode': response.statusCode, ...data};
   }
 }

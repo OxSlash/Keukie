@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'baca_respons.dart';
 import 'token_storage.dart';
 
 class AuthService {
@@ -28,7 +29,7 @@ class AuthService {
         )
         .timeout(_timeout);
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Register gagal');
 
     return {'statusCode': response.statusCode, ...data};
   }
@@ -45,7 +46,7 @@ class AuthService {
         )
         .timeout(_timeout);
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Login gagal');
 
     if (response.statusCode == 200) {
       await TokenStorage.instance.writeToken(data['token']);
@@ -92,7 +93,7 @@ class AuthService {
         )
         .timeout(_timeout);
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Gagal mengirim ulang email');
     return {'statusCode': response.statusCode, ...data};
   }
 }

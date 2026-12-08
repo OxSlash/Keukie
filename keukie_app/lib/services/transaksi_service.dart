@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'baca_respons.dart';
 import 'session_service.dart';
 import 'token_storage.dart';
 
@@ -52,13 +53,16 @@ class TransaksiService {
     if (sesiBerakhir != null) return sesiBerakhir;
 
     if (response.statusCode == 200) {
-      final List data = jsonDecode(response.body);
+      final List data = bacaJsonList(response);
       return {'statusCode': 200, 'data': data};
     }
 
     return {
       'statusCode': response.statusCode,
-      'message': jsonDecode(response.body)['message'] ?? 'Gagal mengambil data',
+      'message': bacaJson(
+        response,
+        pesanGagal: 'Gagal mengambil data',
+      )['message'],
     };
   }
 
@@ -86,8 +90,10 @@ class TransaksiService {
     final sesiBerakhir = await _cekSesi(response.statusCode);
     if (sesiBerakhir != null) return sesiBerakhir;
 
-    final data = jsonDecode(response.body);
-    return {'statusCode': response.statusCode, ...data};
+    return {
+      'statusCode': response.statusCode,
+      ...bacaJson(response, pesanGagal: 'Gagal menyimpan transaksi'),
+    };
   }
 
   Future<Map<String, dynamic>> update(
@@ -116,8 +122,10 @@ class TransaksiService {
     final sesiBerakhir = await _cekSesi(response.statusCode);
     if (sesiBerakhir != null) return sesiBerakhir;
 
-    final data = jsonDecode(response.body);
-    return {'statusCode': response.statusCode, ...data};
+    return {
+      'statusCode': response.statusCode,
+      ...bacaJson(response, pesanGagal: 'Gagal memperbarui transaksi'),
+    };
   }
 
   Future<Map<String, dynamic>> destroy(int id) async {
@@ -131,7 +139,9 @@ class TransaksiService {
     final sesiBerakhir = await _cekSesi(response.statusCode);
     if (sesiBerakhir != null) return sesiBerakhir;
 
-    final data = jsonDecode(response.body);
-    return {'statusCode': response.statusCode, ...data};
+    return {
+      'statusCode': response.statusCode,
+      ...bacaJson(response, pesanGagal: 'Gagal menghapus transaksi'),
+    };
   }
 }

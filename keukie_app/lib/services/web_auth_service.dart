@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config/api_config.dart';
 import '../screens/dashboard_screen.dart';
+import 'baca_respons.dart';
 import 'session_service.dart';
 import 'token_storage.dart';
 
@@ -107,7 +108,7 @@ class WebAuthService {
           )
           .timeout(const Duration(seconds: 20));
 
-      final data = jsonDecode(response.body);
+      final data = bacaJson(response, pesanGagal: 'Login gagal');
 
       if (response.statusCode == 200 && data['token'] != null) {
         await TokenStorage.instance.writeToken(data['token']);

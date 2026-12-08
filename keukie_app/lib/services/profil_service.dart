@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
+import 'baca_respons.dart';
 import 'session_service.dart';
 import 'token_storage.dart';
 
@@ -33,13 +34,12 @@ class ProfilService {
       return _tangani({}, response.statusCode);
     }
 
-    final data = jsonDecode(response.body);
-    final user = data is Map<String, dynamic> ? data : <String, dynamic>{};
+    final data = bacaJson(response, pesanGagal: 'Gagal memuat profil');
 
     return {
       'statusCode': response.statusCode,
-      ...user,
-      'emailBelumVerifikasi': user['email_verified_at'] == null,
+      ...data,
+      'emailBelumVerifikasi': data['email_verified_at'] == null,
     };
   }
 
@@ -64,7 +64,7 @@ class ProfilService {
       return _tangani({}, response.statusCode);
     }
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Gagal memperbarui profil');
     return {'statusCode': response.statusCode, ...data};
   }
 
@@ -94,7 +94,7 @@ class ProfilService {
       return _tangani({}, response.statusCode);
     }
 
-    final data = jsonDecode(response.body);
+    final data = bacaJson(response, pesanGagal: 'Gagal mengubah password');
     return {'statusCode': response.statusCode, ...data};
   }
 }
