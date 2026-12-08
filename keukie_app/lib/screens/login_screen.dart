@@ -66,19 +66,23 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       } else {
+        if (!mounted) return;
         setState(() {
           _errorMessage = result['message'] ?? 'Login gagal';
           _emailBelumVerifikasi = result['statusCode'] == 403;
         });
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'Terjadi kesalahan, coba lagi';
       });
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
