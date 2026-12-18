@@ -54,6 +54,20 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   flutter_secure_storage_platform_interface: ^2.1.1
+  msix: ^3.18.0
+
+# Konfigurasi paket Microsoft Store.
+# Nilai identity harus sama persis dengan halaman Product identity di Partner Center.
+msix_config:
+  display_name: Keukie
+  publisher_display_name: OxSlash
+  identity_name: OxSlash.Keukie
+  publisher: CN=2EDF44C3-F828-4F04-9FF0-311743F76D28
+  msix_version: 1.0.0.0
+  logo_path: windows\runner\resources\app_icon.png
+  architecture: x64
+  capabilities: internetClient
+  store: true
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
