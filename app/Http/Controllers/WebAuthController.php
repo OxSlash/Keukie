@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\GoogleProvider;
 
 class WebAuthController extends Controller
 {
@@ -20,10 +21,13 @@ class WebAuthController extends Controller
 
         $request->session()->put('auth_challenge', $challenge);
 
-        /** @var \Laravel\Socialite\Two\GoogleProvider */
-        $driver=Socialite::driver('google');
-        
-        return $driver->with(['prompt'=>'select_account'])->redirect();
+        $driver = Socialite::driver('google');
+
+        if ($driver instanceof GoogleProvider) {
+            return $driver->with(['prompt' => 'select_account'])->redirect();
+        }
+
+        return $driver->redirect();
     }
 
     public function googleCallback(Request $request)
